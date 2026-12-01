@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/*
+  ÉLORA design system
+  Layout concept: editorial, asymmetric spreads on warm ivory; oversized Bodoni
+  display type offset against small tracked Jost labels; gold used only as a
+  hairline/accent, never as a fill.
+*/
+@theme {
+  --color-ivory: #F8F5EF;
+  --color-cream: #EFE9DF;
+  --color-sand: #E4DBCC;
+  --color-line: #DDD3C3;
+  --color-gold: #C6A56B;
+  --color-gold-deep: #8F6F3A;
+  --color-espresso: #29231F;
+  --color-cocoa: #4A4039;
+  --color-taupe: #6F645A;
+  --color-blush: #F3ECE3;
+  --color-danger: #9A3B2E;
+
+  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
+  --font-sans: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+
+  --text-display: clamp(3rem, 8.2vw, 7.5rem);
+  --text-display--line-height: 0.95;
+  --text-headline: clamp(2.25rem, 5vw, 4.25rem);
+  --text-headline--line-height: 1.02;
+  --text-title: clamp(1.6rem, 2.6vw, 2.25rem);
+  --text-title--line-height: 1.1;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1.4;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-espresso);
+    outline-offset: 3px;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, select, textarea { font: inherit; }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .container-luxe {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 768px) {
+    .container-luxe { padding-left: 2.5rem; padding-right: 2.5rem; }
+  }
+  @media (min-width: 1280px) {
+    .container-luxe { padding-left: 4rem; padding-right: 4rem; }
+  }
+
+  /* Underline that draws in from the left on hover */
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-luxe);
+  }
+  .link-line:hover, .link-line[aria-current="page"] { background-size: 100% 1px; }
+
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.75rem 0;
+    color: var(--color-espresso);
+    font-weight: 400;
+    border-radius: 0;
+    transition: border-color 0.3s;
+  }
+  .field:focus { outline: none; border-bottom-color: var(--color-espresso); }
+  .field[aria-invalid="true"] { border-bottom-color: var(--color-danger); }
+  .field::placeholder { color: color-mix(in srgb, var(--color-taupe) 60%, transparent); }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
